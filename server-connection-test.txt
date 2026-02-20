@@ -1,0 +1,32 @@
+#!/bin/bash
+
+user=$(whoami)
+host=$(hostname)
+path=$(pwd)
+
+read -p "Please enter the IP address: " ip
+
+if [ -z "$ip" ]; then
+    echo "IP address cannot be empty!"
+    exit 1
+fi
+
+read -p "Please enter the SSH port (press Enter for default 22): " port
+
+if [ -z "$port" ]; then
+    port=22
+fi
+
+echo ""
+echo "$user@$host:$path# ping $ip"
+
+ping -c 5 "$ip"
+
+echo ""
+if [ "$port" -eq 22 ]; then
+    echo "$user@$host:$path# ssh $ip"
+    ssh "$ip"
+else
+    echo "$user@$host:$path# ssh -p $port $ip"
+    ssh -p "$port" "$ip"
+fi
